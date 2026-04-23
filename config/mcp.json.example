@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "siem": {
+      "command": "python",
+      "args": ["servers/siem/server.py"],
+      "env": {
+        "SIEM_API_URL": "https://your-siem.example.com/api",
+        "SIEM_API_KEY": "your-siem-api-key",
+        "SIEM_VERIFY_SSL": "true"
+      }
+    },
+    "identity": {
+      "command": "python",
+      "args": ["servers/identity/server.py"],
+      "env": {
+        "IDENTITY_API_URL": "https://your-org.okta.com",
+        "IDENTITY_API_KEY": "your-okta-api-token"
+      }
+    },
+    "ticketing": {
+      "command": "python",
+      "args": ["servers/ticketing/server.py"],
+      "env": {
+        "TICKETING_API_URL": "https://your-org.atlassian.net",
+        "TICKETING_API_USER": "your-email@example.com",
+        "TICKETING_API_KEY": "your-jira-api-token",
+        "TICKETING_PROJECT_KEY": "SEC"
+      }
+    },
+    "threat-intel": {
+      "command": "python",
+      "args": ["servers/threat_intel/server.py"],
+      "env": {
+        "VT_API_KEY": "your-virustotal-api-key",
+        "ABUSEIPDB_API_KEY": "your-abuseipdb-api-key",
+        "NVD_API_KEY": "your-nvd-api-key"
+      }
+    },
+    "cloud-security": {
+      "command": "python",
+      "args": ["servers/cloud/server.py"],
+      "env": {
+        "AWS_PROFILE": "security-readonly",
+        "AWS_REGION": "us-east-1"
+      }
+    }
+  }
+}
